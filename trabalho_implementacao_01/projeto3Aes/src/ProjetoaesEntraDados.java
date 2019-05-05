@@ -29,7 +29,7 @@ public class ProjetoaesEntraDados {
         aesKey = sKenGen.generateKey();
         System.out.println("Chave AES \t= " + Hex.encodeHexString(aesKey.getEncoded()));
 
-         // Chave na String
+        // Chave na String
          String chave1 = "abd95641ecb005d475496cd0bda4555f";
          try {
          key = Hex.decodeHex(chave1.toCharArray());
@@ -37,6 +37,7 @@ public class ProjetoaesEntraDados {
          Logger.getLogger(ProjetoaesEntraDados.class.getName()).log(Level.SEVERE, null, ex);
          }
          secretKey = new SecretKeySpec(key, "AES");
+
 
 
         // Gerando o iv com SecureRandom
@@ -47,15 +48,15 @@ public class ProjetoaesEntraDados {
         ivSpec = new IvParameterSpec(iv);
         System.out.println("IV \t= " + Hex.encodeHexString(iv));
 
-        // IV na String
+         // IV na String
          String iv1 = "2e4d285ae4837d9c746fc36a18dc2758";
 
          try { iv = Hex.decodeHex(iv1.toCharArray()); } catch
          (DecoderException ex) {
          Logger.getLogger(ProjetoaesEntraDados.class.getName()).log(Level.SEVERE,
          null, ex); }
-
          ivSpec = new IvParameterSpec(iv);
+        System.out.println(ivSpec);
 
     } // fim inicia
 
@@ -80,16 +81,9 @@ public class ProjetoaesEntraDados {
                                               NoSuchPaddingException,
                                               NoSuchProviderException {
         try {
-//
-//            IvParameterSpec iv = new IvParameterSpec(initVector.getBytes("UTF-8"));
-//            SecretKeySpec skeySpec = new SecretKeySpec(key.getBytes("UTF-8"), "AES");
-//
-//            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5PADDING");
-//            cipher.init(Cipher.DECRYPT_MODE, skeySpec, iv);
-
-            //cipher.init(Cipher.DECRYPT_MODE, aesKey, ivSpec);
             inicia();
-            cipher.init(Cipher.DECRYPT_MODE, secretKey, ivSpec);
+            cipher.init(Cipher.DECRYPT_MODE, aesKey, ivSpec);
+            //cipher.init(Cipher.DECRYPT_MODE, secretKey, ivSpec);
             byte[] embytes = {};
 
             try {
