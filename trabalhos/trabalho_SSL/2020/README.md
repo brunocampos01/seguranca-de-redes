@@ -358,7 +358,7 @@ read:errno=0
 ### 7. 
 **a. Gerar sua chave privada usando o comando:**
 ```
-openssl genrsa -aes256-out seunome.privada.pem 2048
+openssl genrsa -aes256 -out seunome.privada.pem 2048
 ```
 
 **b) Explique o que é o parâmetro `-aes256` do comando.**

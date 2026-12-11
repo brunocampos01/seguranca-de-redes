@@ -96,7 +96,7 @@ Dessa forma ele garante a integridade da mensagem.
 
 <img src="img/questao_5.png" align="center" height=auto width=70%/>
 
-- Arquivo: [questao_5.java](https://github.com/brunocampos01/seguranca/blob/master/tarefa_pratica_01/questao_5.java) -> codigo/questao5/src
+- Arquivo: [questao_5.java](codigo/questao5) -> codigo/questao5/src
 - Authenticated Encryption (AE): combinação da criptografia simétrica com MAC
 - Objetivo: garantir confidencialidade, INTEGRIDADE e autenticidade (da origem dos dados)
 

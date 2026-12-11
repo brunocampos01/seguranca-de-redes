@@ -1,0 +1,3 @@
+[submodule "trabalhos/tarefa_pratica_01/codigo/questao6/encrypt-file"]
+	path = trabalhos/tarefa_pratica_01/codigo/questao6/encrypt-file
+	url = https://github.com/brunocampos01/encrypt-file.git

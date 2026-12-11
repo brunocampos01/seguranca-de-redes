@@ -264,7 +264,7 @@ run
 <img src="images/q_7.4.png" align="center" height=auto width=100%>
 
 Passo 5.
-<img src="images/q_7.5.png" align="center" height=auto width=100%>
+_(screenshot não disponível)_
 
 
 **a. O que foi criado no passo 1? Pesquise para responder!**

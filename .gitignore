@@ -36,3 +36,6 @@ multillidae*
 
 trabalho_0*
 trabalho_chaves_*
+
+# Metasploit payloads (flagged by antivirus); regenerate with msfvenom, see the README
+*.elf
