@@ -80,11 +80,11 @@ public class ProjetoaesEntraDados {
             } catch (NoSuchProviderException ex) {
                 Logger.getLogger(ProjetoaesEntraDados.class.getName()).log(Level.SEVERE, null, ex);
             }
-            cipher.init(Cipher.ENCRYPT_MODE, aesKey, ivSpec);
-            //cipher.init(Cipher.ENCRYPT_MODE, secretKey, ivSpec);
+            cipher.init(Cipher.ENCRYPT_MODE, secretKey, ivSpec);
             final String encryptedString = Hex.encodeHexString(cipher.doFinal(strToEncrypt.getBytes()));
             return encryptedString;
         } catch (NoSuchAlgorithmException | NoSuchPaddingException | InvalidKeyException | InvalidAlgorithmParameterException | IllegalBlockSizeException | BadPaddingException e) {
+            Logger.getLogger(ProjetoaesEntraDados.class.getName()).log(Level.SEVERE, null, e);
         }
         return null;
 
@@ -92,9 +92,14 @@ public class ProjetoaesEntraDados {
 
     public String decrypt(String dec) throws InvalidKeyException, InvalidAlgorithmParameterException {
         try {
+            try {
+                inicia();
+            } catch (NoSuchAlgorithmException | NoSuchPaddingException | NoSuchProviderException ex) {
+                Logger.getLogger(ProjetoaesEntraDados.class.getName()).log(Level.SEVERE, null, ex);
+                return null;
+            }
 
-            cipher.init(Cipher.DECRYPT_MODE, aesKey, ivSpec);
-            //cipher.init(Cipher.DECRYPT_MODE, secretKey, ivSpec);
+            cipher.init(Cipher.DECRYPT_MODE, secretKey, ivSpec);
             byte[] embytes = {};
             try {
                 embytes = Hex.decodeHex(dec.toCharArray());

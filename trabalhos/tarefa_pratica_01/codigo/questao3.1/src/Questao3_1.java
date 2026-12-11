@@ -70,7 +70,7 @@ public class Questao3_1 {
                 Logger.getLogger(Questao3_1.class.getName()).log(Level.SEVERE, null, ex);
             }
 
-            String decryptedString = new String(cipher.doFinal(embytes));
+            String decryptedString = new String(cipher.doFinal(embytes), java.nio.charset.StandardCharsets.UTF_8);
 
             return decryptedString;
 
@@ -85,10 +85,10 @@ public class Questao3_1 {
                                                   NoSuchPaddingException,
                                                   NoSuchAlgorithmException,
                                                   NoSuchProviderException {
-        String chave = "22f81e94409b96a82586b5987b8f9603";
+        String chave = "53efb4b1157fccdb9902676329debc52";
         String IV = "d161fbaa4c64ecf7d2c4abd885751273";
 
-        String textoCifrado = "a74c6f69c37b713e8960ec4394a0b9ee555c461a5c5c3f95ebdb658fde6c85a150e195fec75542f8fca70995c086f0b4";
+        String textoCifrado = "701f7fa45d9bb922c3cb15a519ba40ede1769eb753650886d6e69ebcad9c2816002679896a65a921d25e00793078474e3dbeca9a2838031c490e5ae9d1ea143f";
 
         Questao3_1 obj = new Questao3_1();
         obj.inicia(chave, IV);

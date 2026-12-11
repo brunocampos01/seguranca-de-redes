@@ -46,6 +46,7 @@ public class Questao2 {
             | InvalidAlgorithmParameterException
             | IllegalBlockSizeException
             | BadPaddingException e) {
+            Logger.getLogger(Questao2.class.getName()).log(Level.SEVERE, null, e);
         }
         return null;
 

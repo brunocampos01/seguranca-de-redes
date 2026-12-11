@@ -4,87 +4,64 @@ de cada uma das strings escrevendo o resultado na tela. Teste e explique o funci
 programa com entrada de strings iguais e depois com entrada de strings diferentes.
  */
 
+import java.nio.charset.StandardCharsets;
 import java.security.*;
-import java.util.Arrays;
 import java.util.Scanner;
 
 import javax.crypto.*;
-import javax.crypto.spec.IvParameterSpec;
-import javax.crypto.spec.SecretKeySpec;
 
 
 public class Questao4
 {
-    public void calculaHash(String input) throws NoSuchProviderException,
-                                                 NoSuchAlgorithmException,
-                                                 NoSuchPaddingException,
-                                                 InvalidAlgorithmParameterException,
-                                                 InvalidKeyException,
-                                                 ShortBufferException,
-                                                 BadPaddingException,
-                                                 IllegalBlockSizeException {
-        SecureRandom	random = new SecureRandom();
-        IvParameterSpec ivSpec = Utils.createCtrIvForAES(1, random);
-        Key             key = Utils.createKeyForAES(128, random);
-        Cipher          cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
-        MessageDigest   hash = MessageDigest.getInstance("SHA-256");
+    // A mesma chave HMAC é usada para as duas mensagens; assim, strings iguais
+    // geram MACs iguais e strings diferentes geram MACs diferentes.
+    private final SecretKey hMacKey;
 
-
-        System.out.println("Texto original : " + input);
-
-        // etapa de cifragem
-        cipher.init(Cipher.ENCRYPT_MODE, key, ivSpec);
-        byte[] messageHash1 = hash.digest(Utils.toByteArray(input));
-
-        System.out.println("Hash: "+ messageHash1);
-        System.out.println("Tamanho do hash em bytes: "+hash.getDigestLength());
+    public Questao4() throws NoSuchAlgorithmException {
+        KeyGenerator generator = KeyGenerator.getInstance("HmacSHA256");
+        hMacKey = generator.generateKey();
     }
 
-    public void calculaMAC(String input) throws NoSuchProviderException,
-                                                NoSuchAlgorithmException,
-                                                NoSuchPaddingException,
-                                                InvalidAlgorithmParameterException,
-                                                InvalidKeyException, 
-                                                BadPaddingException,
-                                                ShortBufferException,
-                                                IllegalBlockSizeException {
-        SecureRandom	random = new SecureRandom();
-        IvParameterSpec ivSpec = Utils.createCtrIvForAES(1, random);
-        Key             key = Utils.createKeyForAES(128, random);
-        Cipher          cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
-        Mac             hMac = Mac.getInstance("HMacSHA256");
-        Key             hMacKey = new SecretKeySpec(key.getEncoded(), "HMacSHA256");
+    public void calculaHash(String input) throws NoSuchAlgorithmException {
+        MessageDigest hash = MessageDigest.getInstance("SHA-256");
 
         System.out.println("Texto original : " + input);
 
-        // etapa de cifragem
-        cipher.init(Cipher.ENCRYPT_MODE, key, ivSpec);
-        byte[] cipherText = new byte[cipher.getOutputSize(input.length() + hMac.getMacLength())];
+        byte[] messageHash = hash.digest(input.getBytes(StandardCharsets.UTF_8));
+
+        System.out.println("Hash: " + Utils.toHex(messageHash));
+        System.out.println("Tamanho do hash em bytes: " + hash.getDigestLength());
+    }
+
+    public void calculaMAC(String input) throws NoSuchAlgorithmException, InvalidKeyException {
+        Mac hMac = Mac.getInstance("HmacSHA256");
+
+        System.out.println("Texto original : " + input);
 
         hMac.init(hMacKey);
-        byte[] messageMac = new byte[hMac.getMacLength()];
+        byte[] messageMac = hMac.doFinal(input.getBytes(StandardCharsets.UTF_8));
 
-        System.out.println("Mac: " + messageMac);
+        System.out.println("Mac: " + Utils.toHex(messageMac));
     }
 
     public static void main(String[] args) throws Exception
     {
         Questao4 obj = new Questao4();
-        String primeira_msg;
+        String msg;
 
         Scanner input = new Scanner(System.in);
         System.out.println("Digite a primeira msg: ");
-        primeira_msg = input.nextLine();
+        msg = input.nextLine();
 
-        obj.calculaHash(primeira_msg);
-        obj.calculaMAC(primeira_msg);
+        obj.calculaHash(msg);
+        obj.calculaMAC(msg);
 
 
         System.out.println("Digite a segunda msg: ");
-        primeira_msg = input.nextLine();
+        msg = input.nextLine();
 
-        obj.calculaHash(primeira_msg);
-        obj.calculaMAC(primeira_msg);
+        obj.calculaHash(msg);
+        obj.calculaMAC(msg);
 
     }
 }

@@ -26,9 +26,9 @@ public class Questao3_2 {
     private Cipher cipher;
     private SecretKeySpec secretKey;
 
-    public void inicia(String chaveCBC, String IV) throws NoSuchAlgorithmException, NoSuchPaddingException, NoSuchProviderException {
+    public void inicia(String chaveCTR, String IV) throws NoSuchAlgorithmException, NoSuchPaddingException, NoSuchProviderException {
         // Instancia o cipher
-        cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+        cipher = Cipher.getInstance("AES/CTR/NoPadding");
 
         // Gera uma chave AES
         KeyGenerator sKenGen = KeyGenerator.getInstance("AES");
@@ -36,7 +36,7 @@ public class Questao3_2 {
 
         // Chave na String
         try {
-            key = Hex.decodeHex(chaveCBC.toCharArray());
+            key = Hex.decodeHex(chaveCTR.toCharArray());
         } catch (DecoderException ex) {
             Logger.getLogger(Questao3_2.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -62,7 +62,7 @@ public class Questao3_2 {
                 Logger.getLogger(Questao3_2.class.getName()).log(Level.SEVERE, null, ex);
             }
 
-            String decryptedString = new String(cipher.doFinal(embytes));
+            String decryptedString = new String(cipher.doFinal(embytes), java.nio.charset.StandardCharsets.UTF_8);
 
             return decryptedString;
 
@@ -78,14 +78,14 @@ public class Questao3_2 {
                                                   NoSuchPaddingException,
                                                   NoSuchAlgorithmException,
                                                   NoSuchProviderException {
-        String chave = "53efb4b1157fccdb9902676329debc52";
-        String IV = "d161fbaa4c64ecf7d2c4abd885751273";
+        String chave = "a05e2679204241af07f6857d150a1fcd";
+        String IV = "468ce1126a37b07138e78eab48344712";
 
-        String textoCifradoCBC = "234b8c41d1f75bb2c5a4ca436fe641b8ac294ef53441d2acb56facfe93af71a432bd7f84efa645abd20f9c58125aec6c";
+        String textoCifradoCTR = "36466b5fddcfcb1b8a9479eb8c489e7139a3c35020b1e5ee808b39ff18b6abd812afe7dbbca40e15df391a7c07ece1c8e10a49368b86a946c8379cd8fa01a47f1956671144b0ca18a4c812cde8f7b9";
 
         Questao3_2 obj = new Questao3_2();
         obj.inicia(chave, IV);
-        String decifrada = obj.decrypt(textoCifradoCBC);
+        String decifrada = obj.decrypt(textoCifradoCTR);
         System.out.println("Mensagem decifrada = " + decifrada);
     }
 }
