@@ -18,25 +18,25 @@
 a. <br/>
 `User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/75.0.3770.80 Safari/537.36`
 
-<img src='imagens/1.a.parte-1.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.a.parte-1.png'  align="middle" height=auto widht=80% >
 
-<img src='imagens/1.a.parte-2.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.a.parte-2.png'  align="middle" height=auto widht=80% >
 
-<img src='imagens/1.a.parte-3.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.a.parte-3.png'  align="middle" height=auto widht=80% >
 
 
 b.
 
-<img src='imagens/1.b.parte-1.png'  align="middle" height=auto widht=80% >
-<img src='imagens/1.b.parte-2.png'  align="middle" height=auto widht=80% >
-<img src='imagens/1.b.parte-3.png'  align="middle" height=auto widht=80% >
-<img src='imagens/1.b.parte-4.png'  align="middle" height=auto widht=80% >
-<img src='imagens/1.b.parte-5.png'  align="middle" height=auto widht=80% >
-<img src='imagens/1.b.parte-6.png'  align="middle" height=auto widht=80% >
-<img src='imagens/1.b.parte-7.png'  align="middle" height=auto widht=80% >
-<img src='imagens/1.b.parte-8.png'  align="middle" height=auto widht=80% >
-<img src='imagens/1.b.parte-9.png'  align="middle" height=auto widht=80% >
-<img src='imagens/1.b.parte-10.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.b.parte-1.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.b.parte-2.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.b.parte-3.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.b.parte-4.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.b.parte-5.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.b.parte-6.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.b.parte-7.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.b.parte-8.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.b.parte-9.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/1.b.parte-10.png'  align="middle" height=auto widht=80% >
 
 <br/>
 <br/>
@@ -463,7 +463,7 @@ openssl dgst -sha256 -sign brunocampos.privada.pem -out assinatura msgPlana.txt
 
 **Resposta**<br/>
 
-<img src='imagens/10.a.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/10.a.png'  align="middle" height=auto widht=80% >
 
 - É um conteúdo ilegível
 - Garante integridade
@@ -476,7 +476,7 @@ openssl dgst -sha256 -verify brunocampos.publica.pem -signature assinatura msgPl
 
 **Resposta**<br/>
 
-<img src='imagens/11.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/11.png'  align="middle" height=auto widht=80% >
 
 Tudo OK.
 
@@ -502,6 +502,6 @@ openssl req -new -key brunocampos.privada.pem -out certificado.csr
 
 **Resposta**<br/>
 
-<img src='imagens/15.png'  align="middle" height=auto widht=80% >
+<img src='../imagens/15.png'  align="middle" height=auto widht=80% >
 
 Tudo OK.
